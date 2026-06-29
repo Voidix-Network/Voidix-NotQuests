@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.notquests.paper.NotQuests;
+import com.notquests.paper.events.notquests.QuestPlayerDataLoadedEvent;
 import com.notquests.paper.structs.*;
 import com.notquests.paper.triggers.ActiveTrigger;
 
@@ -521,6 +522,7 @@ public class QuestPlayerManager {
               questPlayer.setCurrentlyLoading(false);
               questPlayer.setFinishedLoadingGeneralData(true);
 
+              new QuestPlayerDataLoadedEvent(questPlayer).callEvent();
 
               if(playerUUID != null){
                 //Load single player data => player actually joined and tagmanager wont load automatically after that
@@ -562,6 +564,9 @@ public class QuestPlayerManager {
           final QuestPlayer questPlayer = getOrCreateQuestPlayer(playerUUID);
           questPlayer.setCurrentlyLoading(false);
           questPlayer.setFinishedLoadingGeneralData(true);
+
+          new QuestPlayerDataLoadedEvent(questPlayer).callEvent();
+
           final Player player = Bukkit.getPlayer(playerUUID);
           if(player != null){
             questPlayer.onJoinAsync(player);
